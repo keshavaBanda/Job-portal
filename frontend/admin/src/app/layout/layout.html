@@ -1,0 +1,68 @@
+<mat-sidenav-container class="layout-container" autosize>
+
+    <mat-sidenav mode="side" opened class="sidebar" [class.collapsed]="isCollapsed()">
+
+        <div class="logo">
+            @if (isCollapsed()) {
+            <span>JP</span>
+            } @else {
+            <span>Job Portal</span>
+            }
+        </div>
+
+        <mat-nav-list>
+            <a class="d-flex align-items-center" mat-list-item routerLink="/dashboard">
+                <mat-icon>dashboard</mat-icon>
+                <span>Dashboard</span>
+            </a>
+
+            <a mat-list-item routerLink="/users">
+                <mat-icon>people</mat-icon>
+                <span>Users</span>
+            </a>
+
+            <a mat-list-item routerLink="/jobs">
+                <mat-icon>work</mat-icon>
+                <span>Jobs</span>
+            </a>
+
+            <a mat-list-item routerLink="/applications">
+                <mat-icon>description</mat-icon>
+                <span>Applications</span>
+            </a>
+        </mat-nav-list>
+
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+
+        <mat-toolbar class="header">
+            <button mat-icon-button (click)="toggleSidebar()">
+                @if (!isCollapsed()) {
+                <mat-icon>menu</mat-icon>
+                } @else {
+                <mat-icon>menu_open</mat-icon>
+                }
+            </button>
+            <span class="page-title">Admin Dashboard</span>
+
+            <span class="spacer"></span>
+
+            <div class="d-flex align-items-center gap-2">
+                <button mat-icon-button>
+                    <mat-icon>notifications</mat-icon>
+                </button>
+
+                <button mat-icon-button>
+                    <mat-icon>account_circle</mat-icon>
+                </button>
+            </div>
+        </mat-toolbar>
+
+        <main class="content">
+            <router-outlet></router-outlet>
+        </main>
+
+    </mat-sidenav-content>
+
+</mat-sidenav-container>
