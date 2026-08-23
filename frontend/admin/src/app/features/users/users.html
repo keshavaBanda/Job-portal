@@ -1,1 +1,8 @@
-<p>users works!</p>
+Users Component
+@for(user of users$ | async; track user.id){
+<div>
+   <h1>{{user.firstName + ' ' + user.lastName}} Details</h1>
+   <pre>{{user | json}}</pre>
+</div>
+}
+

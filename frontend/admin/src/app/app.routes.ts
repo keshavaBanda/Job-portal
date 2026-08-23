@@ -1,4 +1,3 @@
-import { Applications } from './features/applications/applications';
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
